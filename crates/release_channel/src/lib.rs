@@ -1,10 +1,14 @@
-//! Provides constructs for the Zed app version and release channel.
+//! Provides constructs for the Medusa app version and release channel.
 
 #![deny(missing_docs)]
 
 use std::{env, str::FromStr, sync::LazyLock};
 
 use gpui::{App, Global};
+use product_info::{
+    BUNDLE_ID_DEV, BUNDLE_ID_NIGHTLY, BUNDLE_ID_PREVIEW, BUNDLE_ID_STABLE, PRODUCT_NAME,
+    WINDOWS_APP_ID_DEV, WINDOWS_APP_ID_NIGHTLY, WINDOWS_APP_ID_PREVIEW, WINDOWS_APP_ID_STABLE,
+};
 use semver::Version;
 
 /// stable | dev | nightly | preview
@@ -28,14 +32,14 @@ pub static RELEASE_CHANNEL: LazyLock<ReleaseChannel> =
 #[cfg(target_os = "windows")]
 pub fn app_identifier() -> &'static str {
     match *RELEASE_CHANNEL {
-        ReleaseChannel::Dev => "Zed-Editor-Dev",
-        ReleaseChannel::Nightly => "Zed-Editor-Nightly",
-        ReleaseChannel::Preview => "Zed-Editor-Preview",
-        ReleaseChannel::Stable => "Zed-Editor-Stable",
+        ReleaseChannel::Dev => WINDOWS_APP_ID_DEV,
+        ReleaseChannel::Nightly => WINDOWS_APP_ID_NIGHTLY,
+        ReleaseChannel::Preview => WINDOWS_APP_ID_PREVIEW,
+        ReleaseChannel::Stable => WINDOWS_APP_ID_STABLE,
     }
 }
 
-/// The Git commit SHA that Zed was built at.
+/// The Git commit SHA that Medusa was built at.
 #[derive(Clone, Eq, Debug, PartialEq)]
 pub struct AppCommitSha(String);
 
@@ -75,7 +79,7 @@ struct GlobalAppVersion(Version);
 
 impl Global for GlobalAppVersion {}
 
-/// The version of Zed.
+/// The version of Medusa.
 pub struct AppVersion;
 
 impl AppVersion {
@@ -118,12 +122,12 @@ impl AppVersion {
     }
 }
 
-/// A Zed release channel.
+/// A Medusa release channel.
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Default)]
 pub enum ReleaseChannel {
     /// The development release channel.
     ///
-    /// Used for local debug builds of Zed.
+    /// Used for local debug builds of Medusa.
     #[default]
     Dev,
 
@@ -167,16 +171,16 @@ impl ReleaseChannel {
 
     /// Returns whether we want to poll for updates for this [`ReleaseChannel`]
     pub fn poll_for_updates(&self) -> bool {
-        !matches!(self, ReleaseChannel::Dev)
+        product_info::CONNECT_TO_UPSTREAM_ZED && !matches!(self, ReleaseChannel::Dev)
     }
 
     /// Returns the display name for this [`ReleaseChannel`].
     pub fn display_name(&self) -> &'static str {
         match self {
-            ReleaseChannel::Dev => "Zed Dev",
-            ReleaseChannel::Nightly => "Zed Nightly",
-            ReleaseChannel::Preview => "Zed Preview",
-            ReleaseChannel::Stable => "Zed",
+            ReleaseChannel::Dev => "Medusa Dev",
+            ReleaseChannel::Nightly => "Medusa Nightly",
+            ReleaseChannel::Preview => "Medusa Preview",
+            ReleaseChannel::Stable => PRODUCT_NAME,
         }
     }
 
@@ -192,13 +196,13 @@ impl ReleaseChannel {
 
     /// Returns the application ID that's used by Wayland as application ID
     /// and WM_CLASS on X11.
-    /// This also has to match the bundle identifier for Zed on macOS.
+    /// This also has to match the bundle identifier for Medusa on macOS.
     pub fn app_id(&self) -> &'static str {
         match self {
-            ReleaseChannel::Dev => "dev.zed.Zed-Dev",
-            ReleaseChannel::Nightly => "dev.zed.Zed-Nightly",
-            ReleaseChannel::Preview => "dev.zed.Zed-Preview",
-            ReleaseChannel::Stable => "dev.zed.Zed",
+            ReleaseChannel::Dev => BUNDLE_ID_DEV,
+            ReleaseChannel::Nightly => BUNDLE_ID_NIGHTLY,
+            ReleaseChannel::Preview => BUNDLE_ID_PREVIEW,
+            ReleaseChannel::Stable => BUNDLE_ID_STABLE,
         }
     }
 

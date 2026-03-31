@@ -1,0 +1,17 @@
+[package]
+name = "product_info"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+license = "GPL-3.0-or-later"
+description = "Medusa product identity constants (Zed fork)."
+
+[lints]
+workspace = true
+
+[features]
+# Enable when running tests or tooling that must connect to Zed Industries backends.
+upstream-zed = []
+
+[lib]
+path = "src/lib.rs"

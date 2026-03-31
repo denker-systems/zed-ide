@@ -146,6 +146,7 @@ members = [
     "crates/picker",
     "crates/platform_title_bar",
     "crates/prettier",
+    "crates/product_info",
     "crates/project",
     "crates/project_benchmarks",
     "crates/project_panel",
@@ -397,6 +398,7 @@ paths = { path = "crates/paths" }
 perf = { path = "tooling/perf" }
 picker = { path = "crates/picker" }
 prettier = { path = "crates/prettier" }
+product_info = { path = "crates/product_info", default-features = false }
 settings_profile_selector = { path = "crates/settings_profile_selector" }
 project = { path = "crates/project" }
 project_panel = { path = "crates/project_panel" }

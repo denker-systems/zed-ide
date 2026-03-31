@@ -1,4 +1,5 @@
 use editor::Editor;
+use product_info;
 use gpui::{AppContext as _, DismissEvent, Entity, EventEmitter, Focusable, ReadGlobal, Styled};
 use ui::{
     ActiveTheme, App, Color, Context, FluentBuilder, InteractiveElement, IntoElement, Label,
@@ -54,7 +55,11 @@ impl OpenUrlModal {
         }
 
         // Handle zed:// URLs internally.
-        if url.starts_with("zed://") || url.starts_with("zed-cli://") {
+        if url.starts_with(product_info::URL_SCHEME_PREFIX)
+            || url.starts_with("zed://")
+            || url.starts_with(product_info::CLI_SCHEME_PREFIX)
+            || url.starts_with(product_info::LEGACY_CLI_SCHEME_PREFIX)
+        {
             OpenListener::global(cx).open(RawOpenRequest {
                 urls: vec![url],
                 ..Default::default()

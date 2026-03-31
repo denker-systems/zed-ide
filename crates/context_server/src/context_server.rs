@@ -18,6 +18,7 @@ use anyhow::Result;
 use client::Client;
 use gpui::AsyncApp;
 use parking_lot::RwLock;
+use product_info;
 pub use settings::ContextServerCommand;
 use url::Url;
 
@@ -137,7 +138,7 @@ impl ContextServer {
         log::debug!("starting context server {}", self.id);
         let protocol = crate::protocol::ModelContextProtocol::new(client);
         let client_info = types::Implementation {
-            name: "Zed".to_string(),
+            name: product_info::PRODUCT_NAME_FULL.to_string(),
             version: env!("CARGO_PKG_VERSION").to_string(),
         };
         let initialized_protocol = protocol.initialize(client_info).await?;

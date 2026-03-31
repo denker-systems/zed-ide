@@ -81,6 +81,7 @@ parking_lot.workspace = true
 paths.workspace = true
 picker.workspace = true
 postage.workspace = true
+product_info.workspace = true
 project.workspace = true
 prompt_store.workspace = true
 proto.workspace = true

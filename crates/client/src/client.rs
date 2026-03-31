@@ -1014,6 +1014,10 @@ impl Client {
         try_provider: bool,
         cx: &AsyncApp,
     ) -> ConnectionResult<()> {
+        if !product_info::CONNECT_TO_UPSTREAM_ZED && !cfg!(test) {
+            return ConnectionResult::Result(Ok(()));
+        }
+
         let was_disconnected = match *self.status().borrow() {
             Status::SignedOut | Status::Authenticated => true,
             Status::ConnectionError
@@ -1733,8 +1737,8 @@ impl ProtoClient for Client {
     }
 }
 
-/// prefix for the zed:// url scheme
-pub const ZED_URL_SCHEME: &str = "zed";
+/// Prefix for the custom URL scheme (e.g. `medusa://`).
+pub const ZED_URL_SCHEME: &str = product_info::URL_SCHEME;
 
 /// A parsed Zed link that can be handled internally by the application.
 #[derive(Debug, Clone, PartialEq, Eq)]

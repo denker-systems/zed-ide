@@ -100,11 +100,11 @@ function GenerateLicenses {
 }
 
 function BuildZedAndItsFriends {
-    Write-Output "Building Zed and its friends, for channel: $channel"
-    # Build zed.exe, cli.exe and auto_update_helper.exe
+    Write-Output "Building Medusa and its friends, for channel: $channel"
+    # Build medusa.exe, medusa (CLI), and auto_update_helper.exe
     cargo build --release --package zed --package cli --package auto_update_helper --target $target
-    Copy-Item -Path ".\$CargoOutDir\zed.exe" -Destination "$innoDir\Zed.exe" -Force
-    Copy-Item -Path ".\$CargoOutDir\cli.exe" -Destination "$innoDir\cli.exe" -Force
+    Copy-Item -Path ".\$CargoOutDir\medusa.exe" -Destination "$innoDir\Medusa.exe" -Force
+    Copy-Item -Path ".\$CargoOutDir\medusa-cli.exe" -Destination "$innoDir\medusa-cli.exe" -Force
     Copy-Item -Path ".\$CargoOutDir\auto_update_helper.exe" -Destination "$innoDir\auto_update_helper.exe" -Force
     # Build explorer_command_injector.dll
     switch ($channel) {
@@ -142,8 +142,8 @@ function BuildRemoteServer {
 
 function ZipZedAndItsFriendsDebug {
     $items = @(
-        ".\$CargoOutDir\zed.pdb",
-        ".\$CargoOutDir\cli.pdb",
+        ".\$CargoOutDir\medusa.pdb",
+        ".\$CargoOutDir\medusa-cli.pdb",
         ".\$CargoOutDir\auto_update_helper.pdb",
         ".\$CargoOutDir\explorer_command_injector.pdb",
         ".\$CargoOutDir\remote_server.pdb"
@@ -204,7 +204,7 @@ function SignZedAndItsFriends {
         return
     }
 
-    $files = "$innoDir\Zed.exe,$innoDir\cli.exe,$innoDir\auto_update_helper.exe,$innoDir\zed_explorer_command_injector.dll,$innoDir\zed_explorer_command_injector.appx"
+    $files = "$innoDir\Medusa.exe,$innoDir\medusa-cli.exe,$innoDir\auto_update_helper.exe,$innoDir\zed_explorer_command_injector.dll,$innoDir\zed_explorer_command_injector.appx"
     & "$innoDir\sign.ps1" $files
 }
 
@@ -228,8 +228,8 @@ function DownloadConpty {
 function CollectFiles {
     Move-Item -Path "$innoDir\zed_explorer_command_injector.appx" -Destination "$innoDir\appx\zed_explorer_command_injector.appx" -Force
     Move-Item -Path "$innoDir\zed_explorer_command_injector.dll" -Destination "$innoDir\appx\zed_explorer_command_injector.dll" -Force
-    Move-Item -Path "$innoDir\cli.exe" -Destination "$innoDir\bin\zed.exe" -Force
-    Move-Item -Path "$innoDir\zed.sh" -Destination "$innoDir\bin\zed" -Force
+    Move-Item -Path "$innoDir\medusa-cli.exe" -Destination "$innoDir\bin\medusa.exe" -Force
+    Move-Item -Path "$innoDir\zed.sh" -Destination "$innoDir\bin\medusa.sh" -Force
     Move-Item -Path "$innoDir\auto_update_helper.exe" -Destination "$innoDir\tools\auto_update_helper.exe" -Force
     if($Architecture -eq "aarch64") {
         New-Item -Type Directory -Path "$innoDir\arm64" -Force
@@ -250,60 +250,57 @@ function BuildInstaller {
     $issFilePath = "$innoDir\zed.iss"
     switch ($channel) {
         "stable" {
-            $appId = "{{2DB0DA96-CA55-49BB-AF4F-64AF36A86712}"
+            $appId = "{{A91E4B22-3C0F-4D6E-8A1B-2C3D4E5F6071}"
             $appIconName = "app-icon"
-            $appName = "Zed"
-            $appDisplayName = "Zed"
-            $appSetupName = "Zed-$Architecture"
-            # The mutex name here should match the mutex name in crates\zed\src\zed\windows_only_instance.rs
-            $appMutex = "Zed-Stable-Instance-Mutex"
-            $appExeName = "Zed"
-            $regValueName = "Zed"
-            $appUserId = "ZedIndustries.Zed"
-            $appShellNameShort = "Z&ed"
-            $appAppxFullName = "ZedIndustries.Zed_1.0.0.0_neutral__japxn1gcva8rg"
+            $appName = "Medusa AI"
+            $appDisplayName = "Medusa AI"
+            $appSetupName = "MedusaAI-$Architecture"
+            # Must match `release_channel::app_identifier()` + `-Instance-Mutex` in windows_only_instance.rs
+            $appMutex = "Medusa-Editor-Stable-Instance-Mutex"
+            $appExeName = "Medusa"
+            $regValueName = "MedusaAI"
+            $appUserId = "MedusaAI.Medusa"
+            $appShellNameShort = "M&edusa AI"
+            $appAppxFullName = "MedusaAI.Medusa_1.0.0.0_neutral__japxn1gcva8rg"
         }
         "preview" {
-            $appId = "{{F70E4811-D0E2-4D88-AC99-D63752799F95}"
+            $appId = "{{B02F5C33-4D1E-5E7F-9B2C-3D4E5F607182}"
             $appIconName = "app-icon-preview"
-            $appName = "Zed Preview"
-            $appDisplayName = "Zed Preview"
-            $appSetupName = "Zed-$Architecture"
-            # The mutex name here should match the mutex name in crates\zed\src\zed\windows_only_instance.rs
-            $appMutex = "Zed-Preview-Instance-Mutex"
-            $appExeName = "Zed"
-            $regValueName = "ZedPreview"
-            $appUserId = "ZedIndustries.Zed.Preview"
-            $appShellNameShort = "Z&ed Preview"
-            $appAppxFullName = "ZedIndustries.Zed.Preview_1.0.0.0_neutral__japxn1gcva8rg"
+            $appName = "Medusa AI Preview"
+            $appDisplayName = "Medusa AI Preview"
+            $appSetupName = "MedusaAI-$Architecture"
+            $appMutex = "Medusa-Editor-Preview-Instance-Mutex"
+            $appExeName = "Medusa"
+            $regValueName = "MedusaAIPreview"
+            $appUserId = "MedusaAI.Medusa.Preview"
+            $appShellNameShort = "M&edusa AI Preview"
+            $appAppxFullName = "MedusaAI.Medusa.Preview_1.0.0.0_neutral__japxn1gcva8rg"
         }
         "nightly" {
-            $appId = "{{1BDB21D3-14E7-433C-843C-9C97382B2FE0}"
+            $appId = "{{C13A6D44-5E2F-6F8A-0C3D-4E5F60718293}"
             $appIconName = "app-icon-nightly"
-            $appName = "Zed Nightly"
-            $appDisplayName = "Zed Nightly"
-            $appSetupName = "Zed-$Architecture"
-            # The mutex name here should match the mutex name in crates\zed\src\zed\windows_only_instance.rs
-            $appMutex = "Zed-Nightly-Instance-Mutex"
-            $appExeName = "Zed"
-            $regValueName = "ZedNightly"
-            $appUserId = "ZedIndustries.Zed.Nightly"
-            $appShellNameShort = "Z&ed Editor Nightly"
-            $appAppxFullName = "ZedIndustries.Zed.Nightly_1.0.0.0_neutral__japxn1gcva8rg"
+            $appName = "Medusa AI Nightly"
+            $appDisplayName = "Medusa AI Nightly"
+            $appSetupName = "MedusaAI-$Architecture"
+            $appMutex = "Medusa-Editor-Nightly-Instance-Mutex"
+            $appExeName = "Medusa"
+            $regValueName = "MedusaAINightly"
+            $appUserId = "MedusaAI.Medusa.Nightly"
+            $appShellNameShort = "M&edusa AI Nightly"
+            $appAppxFullName = "MedusaAI.Medusa.Nightly_1.0.0.0_neutral__japxn1gcva8rg"
         }
         "dev" {
-            $appId = "{{8357632E-24A4-4F32-BA97-E575B4D1FE5D}"
+            $appId = "{{D24B7E55-6F3A-7A9B-1D4E-5F60718293A4}"
             $appIconName = "app-icon-dev"
-            $appName = "Zed Dev"
-            $appDisplayName = "Zed Dev"
-            $appSetupName = "Zed-$Architecture"
-            # The mutex name here should match the mutex name in crates\zed\src\zed\windows_only_instance.rs
-            $appMutex = "Zed-Dev-Instance-Mutex"
-            $appExeName = "Zed"
-            $regValueName = "ZedDev"
-            $appUserId = "ZedIndustries.Zed.Dev"
-            $appShellNameShort = "Z&ed Dev"
-            $appAppxFullName = "ZedIndustries.Zed.Dev_1.0.0.0_neutral__japxn1gcva8rg"
+            $appName = "Medusa AI Dev"
+            $appDisplayName = "Medusa AI Dev"
+            $appSetupName = "MedusaAI-$Architecture"
+            $appMutex = "Medusa-Editor-Dev-Instance-Mutex"
+            $appExeName = "Medusa"
+            $regValueName = "MedusaAIDev"
+            $appUserId = "MedusaAI.Medusa.Dev"
+            $appShellNameShort = "M&edusa AI Dev"
+            $appAppxFullName = "MedusaAI.Medusa.Dev_1.0.0.0_neutral__japxn1gcva8rg"
         }
         default {
             Write-Error "can't bundle installer for $channel."

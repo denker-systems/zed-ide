@@ -9,6 +9,7 @@ use dap_types::{
 };
 use futures::channel::oneshot;
 use gpui::AsyncApp;
+use product_info;
 use std::{
     hash::Hash,
     sync::atomic::{AtomicU64, Ordering},
@@ -318,7 +319,7 @@ mod tests {
         let response = client
             .request::<Initialize>(InitializeRequestArguments {
                 client_id: Some("zed".to_owned()),
-                client_name: Some("Zed".to_owned()),
+                client_name: Some(product_info::DAP_CLIENT_DISPLAY_NAME.to_owned()),
                 adapter_id: "fake-adapter".to_owned(),
                 locale: Some("en-US".to_owned()),
                 path_format: Some(InitializeRequestArgumentsPathFormat::Path),

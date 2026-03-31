@@ -1,46 +1,50 @@
-# Zed
+# Medusa AI
 
-[![Zed](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/zed-industries/zed/main/assets/badge/v0.json)](https://zed.dev)
-[![CI](https://github.com/zed-industries/zed/actions/workflows/run_tests.yml/badge.svg)](https://github.com/zed-industries/zed/actions/workflows/run_tests.yml)
+**Medusa AI** is a fork of [Zed](https://github.com/zed-industries/zed) — a high-performance code editor built in Rust (GPUI, Tree-sitter, collaboration and AI features inherited from upstream).
 
-Welcome to Zed, a high-performance, multiplayer code editor from the creators of [Atom](https://github.com/atom/atom) and [Tree-sitter](https://github.com/tree-sitter/tree-sitter).
+Upstream home: [zed.dev](https://zed.dev) · This fork: [github.com/denker-systems/zed-ide](https://github.com/denker-systems/zed-ide)
 
 ---
 
-### Installation
+## Installation
 
-On macOS, Linux, and Windows you can [download Zed directly](https://zed.dev/download) or install Zed via your local package manager ([macOS](https://zed.dev/docs/installation#macos)/[Linux](https://zed.dev/docs/linux#installing-via-a-package-manager)/[Windows](https://zed.dev/docs/windows#package-managers)).
+Build from source for your platform (see [Developing Zed](https://github.com/zed-industries/zed) docs in upstream — paths and binary names here use **Medusa** / `medusa` / `medusa-cli`).
 
-Other platforms are not yet available:
+---
 
-- Web ([tracking issue](https://github.com/zed-industries/zed/issues/5396))
+## Developing Medusa
 
-### Developing Zed
-
-- [Building Zed for macOS](./docs/src/development/macos.md)
+- [Building Zed for macOS](./docs/src/development/macos.md) (same steps; main binary is `medusa`, CLI is `medusa-cli`)
 - [Building Zed for Linux](./docs/src/development/linux.md)
 - [Building Zed for Windows](./docs/src/development/windows.md)
 
-### Contributing
+Example (debug):
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for ways you can contribute to Zed.
+```sh
+cargo run -p zed --bin medusa
+cargo run -p cli --bin medusa-cli
+```
 
-Also... we're hiring! Check out our [jobs](https://zed.dev/jobs) page for open roles.
+---
 
-### Licensing
+## Contributing
 
-License information for third party dependencies must be correctly provided for CI to pass.
+This tree started from Zed. Upstream contribution rules live in [CONTRIBUTING.md](./CONTRIBUTING.md) for reference; **your fork’s policies are yours to define**.
 
-We use [`cargo-about`](https://github.com/EmbarkStudios/cargo-about) to automatically comply with open source licenses. If CI is failing, check the following:
+---
 
-- Is it showing a `no license specified` error for a crate you've created? If so, add `publish = false` under `[package]` in your crate's Cargo.toml.
-- Is the error `failed to satisfy license requirements` for a dependency? If so, first determine what license the project has and whether this system is sufficient to comply with this license's requirements. If you're unsure, ask a lawyer. Once you've verified that this system is acceptable add the license's SPDX identifier to the `accepted` array in `script/licenses/zed-licenses.toml`.
-- Is `cargo-about` unable to find the license for a dependency? If so, add a clarification field at the end of `script/licenses/zed-licenses.toml`, as specified in the [cargo-about book](https://embarkstudios.github.io/cargo-about/cli/generate/config.html#crate-configuration).
+## Licensing and compliance
 
-## Sponsorship
+Zed is distributed under multiple licenses (see `LICENSE-AGPL`, `LICENSE-APACHE`, `LICENSE-GPL` in the repository root). **If you distribute binaries**, ensure you meet the obligations of those licenses (AGPL may require offering corresponding source for networked use — consult qualified counsel).
 
-Zed is developed by **Zed Industries, Inc.**, a for-profit company.
+Third-party license notices are generated for CI (see upstream notes in the original README regarding `cargo-about` and `script/licenses/zed-licenses.toml`).
 
-If you’d like to financially support the project, you can do so via GitHub Sponsors.
-Sponsorships go directly to Zed Industries and are used as general company revenue.
-There are no perks or entitlements associated with sponsorship.
+---
+
+## Trademark note
+
+“Zed” and related marks belong to Zed Industries. This fork is an independent project named **Medusa AI** and is not endorsed by Zed Industries.
+
+## App icons
+
+The PNG/ICO files under `crates/zed/resources/` are still the upstream Zed artwork. Replace `app-icon*.png` / `.ico` with your own Medusa branding when you have final assets.

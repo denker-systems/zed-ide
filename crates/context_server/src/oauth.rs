@@ -23,6 +23,7 @@ use futures::AsyncReadExt as _;
 use futures::channel::mpsc;
 use http_client::{AsyncBody, HttpClient, Request};
 use parking_lot::Mutex as SyncMutex;
+use product_info;
 use rand::Rng as _;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -674,7 +675,7 @@ pub fn token_refresh_params(
 /// exact URI we intend to use.
 pub fn dcr_registration_body(redirect_uri: &str) -> serde_json::Value {
     serde_json::json!({
-        "client_name": "Zed",
+        "client_name": product_info::PRODUCT_NAME_FULL,
         "redirect_uris": [redirect_uri],
         "grant_types": ["authorization_code"],
         "response_types": ["code"],
@@ -1929,7 +1930,7 @@ mod tests {
     #[test]
     fn test_dcr_registration_body_shape() {
         let body = dcr_registration_body("http://127.0.0.1:12345/callback");
-        assert_eq!(body["client_name"], "Zed");
+        assert_eq!(body["client_name"], product_info::PRODUCT_NAME_FULL);
         assert_eq!(body["redirect_uris"][0], "http://127.0.0.1:12345/callback");
         assert_eq!(body["grant_types"][0], "authorization_code");
         assert_eq!(body["response_types"][0], "code");

@@ -14,6 +14,7 @@ doctest = false
 
 [features]
 test-support = ["clock/test-support", "collections/test-support", "gpui/test-support", "rpc/test-support"]
+upstream-zed = ["product_info/upstream-zed"]
 
 [dependencies]
 anyhow.workspace = true
@@ -38,6 +39,7 @@ httparse = "1.10"
 log.workspace = true
 parking_lot.workspace = true
 paths.workspace = true
+product_info.workspace = true
 postage.workspace = true
 rand.workspace = true
 regex.workspace = true

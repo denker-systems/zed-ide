@@ -35,6 +35,7 @@ use reqwest_client::ReqwestClient;
 use assets::Assets;
 use node_runtime::{NodeBinaryOptions, NodeRuntime};
 use parking_lot::Mutex;
+use product_info;
 use project::{project_settings::ProjectSettings, trusted_worktrees};
 use proto;
 use recent_projects::{RemoteSettings, open_remote_project};
@@ -311,7 +312,7 @@ fn main() {
         .unwrap();
 
     log::info!(
-        "========== starting zed version {}, sha {} ==========",
+        "========== starting medusa version {}, sha {} ==========",
         app_version,
         app_commit_sha
             .as_ref()
@@ -347,7 +348,7 @@ fn main() {
                 app_version.patch,
             )
             .to_string(),
-            binary: "zed".to_string(),
+            binary: product_info::CRASH_REPORT_BINARY.to_string(),
             release_channel: release_channel::RELEASE_CHANNEL_NAME.clone(),
             commit_sha: app_commit_sha
                 .as_ref()
@@ -483,7 +484,8 @@ fn main() {
         handle_keymap_file_changes(user_keymap_file_rx, user_keymap_watcher, cx);
 
         let user_agent = format!(
-            "Zed/{} ({}; {})",
+            "{}/{} ({}; {})",
+            product_info::HTTP_USER_AGENT_APP,
             AppVersion::global(cx),
             std::env::consts::OS,
             std::env::consts::ARCH
@@ -1722,8 +1724,10 @@ fn parse_url_arg(arg: &str, cx: &App) -> String {
         Ok(path) => format!("file://{}", path.display()),
         Err(_) => {
             if arg.starts_with("file://")
+                || arg.starts_with(product_info::URL_SCHEME_PREFIX)
                 || arg.starts_with("zed://")
-                || arg.starts_with("zed-cli://")
+                || arg.starts_with(product_info::CLI_SCHEME_PREFIX)
+                || arg.starts_with(product_info::LEGACY_CLI_SCHEME_PREFIX)
                 || arg.starts_with("ssh://")
                 || parse_zed_link(arg, cx).is_some()
             {

@@ -3,6 +3,7 @@ use std::{sync::Arc, thread::JoinHandle};
 use anyhow::Context;
 use cli::{CliRequest, CliResponse, IpcHandshake, ipc::IpcOneShotServer};
 use parking_lot::Mutex;
+use product_info;
 use release_channel::app_identifier;
 use util::ResultExt;
 use windows::{
@@ -116,7 +117,7 @@ fn send_args_to_instance(args: &Args) -> anyhow::Result<()> {
 
     let (server, server_name) =
         IpcOneShotServer::<IpcHandshake>::new().context("Handshake before Zed spawn")?;
-    let url = format!("zed-cli://{server_name}");
+    let url = format!("{}{server_name}", product_info::CLI_SCHEME_PREFIX);
 
     let request = {
         let mut paths = vec![];

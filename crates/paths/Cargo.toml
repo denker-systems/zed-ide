@@ -17,4 +17,5 @@ path = "src/paths.rs"
 [dependencies]
 dirs.workspace = true
 ignore.workspace = true
+product_info.workspace = true
 util.workspace = true

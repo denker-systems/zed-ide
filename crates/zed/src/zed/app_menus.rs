@@ -1,5 +1,6 @@
 use collab_ui::collab_panel;
 use gpui::{App, Menu, MenuItem, OsAction};
+use product_info;
 use release_channel::ReleaseChannel;
 use terminal_view::terminal_panel;
 use zed_actions::{debug_panel, dev};
@@ -60,10 +61,13 @@ pub fn app_menus(cx: &mut App) -> Vec<Menu> {
 
     vec![
         Menu {
-            name: "Zed".into(),
+            name: product_info::PRODUCT_NAME.into(),
             disabled: false,
             items: vec![
-                MenuItem::action("About Zed", zed_actions::About),
+                MenuItem::action(
+                    format!("About {}", product_info::PRODUCT_NAME_FULL),
+                    zed_actions::About,
+                ),
                 MenuItem::action("Check for Updates", auto_update::Check),
                 MenuItem::separator(),
                 MenuItem::submenu(Menu::new("Settings").items([
@@ -95,13 +99,16 @@ pub fn app_menus(cx: &mut App) -> Vec<Menu> {
                 MenuItem::action("Install CLI", install_cli::InstallCliBinary),
                 MenuItem::separator(),
                 #[cfg(target_os = "macos")]
-                MenuItem::action("Hide Zed", super::Hide),
+                MenuItem::action(
+                    format!("Hide {}", product_info::PRODUCT_NAME),
+                    super::Hide,
+                ),
                 #[cfg(target_os = "macos")]
                 MenuItem::action("Hide Others", super::HideOthers),
                 #[cfg(target_os = "macos")]
                 MenuItem::action("Show All", super::ShowAll),
                 MenuItem::separator(),
-                MenuItem::action("Quit Zed", Quit),
+                MenuItem::action(format!("Quit {}", product_info::PRODUCT_NAME), Quit),
             ],
         },
         Menu {
@@ -311,20 +318,13 @@ pub fn app_menus(cx: &mut App) -> Vec<Menu> {
                 MenuItem::action(
                     "Documentation",
                     super::OpenBrowser {
-                        url: "https://zed.dev/docs".into(),
-                    },
-                ),
-                MenuItem::action("Zed Repository", feedback::OpenZedRepo),
-                MenuItem::action(
-                    "Zed Twitter",
-                    super::OpenBrowser {
-                        url: "https://twitter.com/zeddotdev".into(),
+                        url: product_info::DOCUMENTATION_URL.into(),
                     },
                 ),
                 MenuItem::action(
-                    "Join the Team",
+                    "Source Repository",
                     super::OpenBrowser {
-                        url: "https://zed.dev/jobs".into(),
+                        url: product_info::SOURCE_REPOSITORY_URL.into(),
                     },
                 ),
             ],

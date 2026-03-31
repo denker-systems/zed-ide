@@ -68,6 +68,7 @@ node_runtime.workspace = true
 parking_lot.workspace = true
 paths.workspace = true
 postage.workspace = true
+product_info.workspace = true
 prettier.workspace = true
 rand.workspace = true
 regex.workspace = true
